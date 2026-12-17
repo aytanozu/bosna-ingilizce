@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bosna İngilizce">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Bosna Yol İngilizcesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a pocket phrasebook — compact header with trip countdown, sticky tab rail, one view at a time; phrases as ruled rows like a printed guide. */
+:root{
+  --bg:#F2F5F3; --surface:#FFFFFF; --sunk:#E7EEEB; --ink:#12241F; --muted:#566B65; --line:#D3DEDA;
+  --river:#0E6B62; --river-soft:#D9ECE8; --ochre:#E2A322; --ochre-ink:#5C3F00; --ochre-soft:#FBEFD2;
+  --good:#1F7A3D; --bad:#B3261E;
+  --f-display:"Literata", Georgia, "Times New Roman", serif;
+  --f-body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0C1714; --surface:#13211D; --sunk:#0F1C19; --ink:#E4EEEA; --muted:#93A9A2; --line:#253833;
+  --river:#4DB8A9; --river-soft:#16332E; --ochre:#F0BB47; --ochre-ink:#F6D58A; --ochre-soft:#2E2610;
+  --good:#5CC97F; --bad:#F2867D; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0C1714; --surface:#13211D; --sunk:#0F1C19; --ink:#E4EEEA; --muted:#93A9A2; --line:#253833;
+  --river:#4DB8A9; --river-soft:#16332E; --ochre:#F0BB47; --ochre-ink:#F6D58A; --ochre-soft:#2E2610;
+  --good:#5CC97F; --bad:#F2867D; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.2;margin:0}
+h2{font-size:1.65rem;font-weight:700}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--river);outline-offset:2px;border-radius:6px}
+
+/* header */
+header .wrap{padding-block:28px 20px;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-end;justify-content:space-between}
+.brand{display:grid;gap:6px;min-width:0}
+.brand h1{font-size:clamp(2rem,6vw,3rem);font-weight:700;letter-spacing:-.01em}
+.brand h1 span{color:var(--river)}
+.brand p{color:var(--muted);max-width:52ch}
+.count{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0}
+.count-row{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.big{font-family:var(--f-display);font-size:2rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.count label{font-size:.85rem;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.count input{background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+
+/* tabs */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:8px 14px;border-radius:999px}
+.tabs a:hover{color:var(--ink);background:var(--sunk)}
+.tabs a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+
+main .wrap{padding-block:28px 64px}
+section.view{display:grid;gap:22px}
+.intro{display:grid;gap:8px;max-width:68ch}
+
+/* generic blocks */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--river)}
+.btn.primary{background:var(--river);border-color:var(--river);color:var(--bg)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent}
+
+/* plan */
+.routine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.routine div{border-left:3px solid var(--ochre);padding:2px 0 2px 12px}
+.routine b{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);font-weight:600;display:block}
+.weeks{display:grid;gap:12px}
+.week{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:10px}
+.week.now{border-color:var(--river);box-shadow:0 0 0 1px var(--river)}
+.week-head{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;justify-content:space-between}
+.wk{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);letter-spacing:.06em}
+.pill{font-family:var(--f-mono);font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--river-soft);color:var(--river);font-weight:600}
+.pill.done{background:var(--ochre-soft);color:var(--ochre-ink)}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tasks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.tasks input{margin-top:5px;accent-color:var(--river);width:16px;height:16px;flex:0 0 auto}
+.tasks input:checked + span{color:var(--muted);text-decoration:line-through}
+.week-foot{display:flex;gap:8px;flex-wrap:wrap}
+
+/* pronunciation */
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.letter{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:4px;align-content:start}
+.letter .g{font-family:var(--f-display);font-size:2.2rem;font-weight:700;line-height:1;display:flex;gap:10px;align-items:baseline}
+.letter .g small{font-family:var(--f-mono);font-size:.9rem;color:var(--river);font-weight:600}
+.letter .ex{font-size:.9rem;color:var(--muted)}
+.letter .ex i{font-style:normal;color:var(--ink);font-weight:600}
+.callout{background:var(--ochre-soft);color:var(--ochre-ink);border-radius:var(--r);padding:14px 16px}
+.callout b{color:inherit}
+.loan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:8px}
+.loan div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid}
+.loan b{font-family:var(--f-display);font-size:1.05rem}
+.loan span{font-size:.85rem;color:var(--muted)}
+.loan .shift{border-color:var(--ochre)}
+
+/* phrases */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.9rem;font-weight:600;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chip small{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{background:var(--river);border-color:var(--river);color:var(--bg)}
+.chip[aria-pressed="true"] small{color:var(--bg);opacity:.8}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.list-title{padding:14px 18px 6px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.phr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;gap:4px 18px;padding:12px 18px;border-top:1px solid var(--line);align-items:center}
+.list-title + .phr{border-top:0}
+.bs{font-family:var(--f-display);font-size:1.12rem;font-weight:600;line-height:1.3}
+.pr{font-family:var(--f-mono);font-size:.82rem;color:var(--river)}
+.tr{color:var(--ink)}
+.note{grid-column:1 / -1;font-size:.86rem;color:var(--muted);padding-left:10px;border-left:2px solid var(--ochre)}
+.acts{display:flex;gap:6px}
+.ic{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.ic:hover{color:var(--river);border-color:var(--river)}
+.ic svg{width:18px;height:18px}
+.ic.know[aria-pressed="true"]{background:var(--river);border-color:var(--river);color:var(--bg)}
+.phr.known .bs{color:var(--muted)}
+@media (max-width:640px){
+  .phr{grid-template-columns:minmax(0,1fr) auto}
+  .phr .tr{grid-column:1;grid-row:2}
+  .phr .acts{grid-column:2;grid-row:1 / span 2}
+}
+.dialog{background:var(--sunk);border-radius:var(--r);padding:16px 18px;display:grid;gap:10px}
+.line{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.who{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);padding-top:4px;text-transform:uppercase;letter-spacing:.06em}
+.line.me .who{color:var(--river);font-weight:600}
+.line .bs{font-size:1.02rem}
+.line .tr{font-size:.9rem;color:var(--muted)}
+.voice{font-size:.85rem}
+
+/* grammar patterns */
+.patterns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.pat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:4px}
+.pat .bs{font-size:1.15rem}
+.pat .ex{font-size:.88rem;color:var(--muted)}
+
+/* flashcards */
+.fc-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fc-bar select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.toggle{display:inline-flex;gap:8px;align-items:center;font-size:.92rem;cursor:pointer}
+.toggle input{accent-color:var(--river);width:16px;height:16px}
+.card{width:100%;min-height:240px;border:1px solid var(--line);background:var(--surface);border-radius:16px;display:grid;place-items:center;text-align:center;padding:28px 20px;cursor:pointer;gap:10px}
+.card .face{display:grid;gap:10px;justify-items:center}
+.card .q{font-family:var(--f-display);font-size:clamp(1.4rem,4.5vw,2rem);font-weight:700;line-height:1.25;text-wrap:balance}
+.card .hint{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.card.flipped{border-color:var(--river)}
+.fc-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.progress{height:6px;background:var(--sunk);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--river);width:0;transition:width .3s}
+
+/* quiz */
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:12px 16px;cursor:pointer;font-family:var(--f-display);font-size:1.05rem;font-weight:600}
+.opt:hover:not(:disabled){border-color:var(--river)}
+.opt.right{border-color:var(--good);box-shadow:inset 4px 0 0 var(--good)}
+.opt.wrong{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}
+.opt:disabled{cursor:default}
+.score{font-family:var(--f-display);font-size:3rem;font-weight:700;line-height:1}
+.miss{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.miss li{border-top:1px solid var(--line);padding-top:6px}
+
+/* info */
+.facts{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.facts li{padding-left:14px;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--ochre)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px}
+.nums div{background:var(--sunk);border-radius:8px;padding:10px 12px}
+.nums b{font-family:var(--f-display);font-size:1.6rem;display:block;font-variant-numeric:tabular-nums;line-height:1.1}
+.nums span{font-size:.85rem;color:var(--muted)}
+.conv{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.conv label{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+.conv input{width:140px;background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:1.05rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.warn{border-left:4px solid var(--bad);background:var(--surface);border-radius:var(--r);padding:14px 16px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:.9rem;max-width:calc(100% - 32px);text-align:center;z-index:20}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <span class="eyebrow">Travel English · Bosnia and Herzegovina · 8 weeks</span>
+      <h1>Bosna Yol <span>İngilizcesi</span></h1>
+      <p>Türkçe konuşanlar için hızlandırılmış seyahat İngilizcesi: araba kiralama, alışveriş, yemek, gezi, otel ve acil durumlar. Günde 25 dakika, 8 hafta.</p>
+    </div>
+    <div class="count" aria-live="polite">
+      <div class="count-row">
+        <div><div class="big" id="daysLeft">60</div><span class="muted" id="daysLabel">gün kaldı</span></div>
+        <div><div class="big" id="weekNow">1/8</div><span class="muted">plan haftası</span></div>
+      </div>
+      <label for="tripDate">Yolculuk tarihi <input type="date" id="tripDate"></label>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Bölümler">
+  <div class="wrap tabs" id="tabs">
+    <a href="#plan">8 haftalık plan</a>
+    <a href="#telaffuz">Telaffuz</a>
+    <a href="#kaliplar">10 kalıp</a>
+    <a href="#ifadeler">İfadeler</a>
+    <a href="#kartlar">Kartlar</a>
+    <a href="#test">Test</a>
+    <a href="#bilgi">Yol bilgisi</a>
+  </div>
+</nav>
+
+<main><div class="wrap">
+
+<!-- PLAN -->
+<section class="view" id="v-plan">
+  <div class="intro">
+    <h2>8 haftalık plan</h2>
+    <p class="muted">Yolculuk tarihini yukarıya gir; bu haftaya denk gelen blok vurgulanır. Görevleri işaretledikçe ilerlemen bu tarayıcıda saklanır.</p>
+  </div>
+  <div class="panel">
+    <span class="eyebrow">Her gün · 25 dakika</span>
+    <div class="routine" style="margin-top:12px">
+      <div><b>5 dk</b>O haftanın ifadelerini hoparlör düğmesiyle dinle, ardından aynı ritimle tekrar et.</div>
+      <div><b>10 dk</b>Kartlar: o haftanın konusu, sonra "sadece bilmediklerim".</div>
+      <div><b>10 dk</b>Diyaloğu iki rolde sesli oku. Kendi cümleni kur: isim, şehir, sayı değiştir.</div>
+      <div><b>Hafta sonu</b>Test (10 soru) + İngilizce altyazılı bir dizi bölümü ya da seyahat vlogu.</div>
+    </div>
+  </div>
+  <div class="weeks" id="weeks"></div>
+</section>
+
+<!-- TELAFFUZ -->
+<section class="view" id="v-telaffuz" hidden>
+  <div class="intro">
+    <h2>Telaffuz: Türkçe konuşanın 13 tuzağı</h2>
+    <p class="muted">İngilizce yazıldığı gibi okunmaz. Bu yüzden her ifadenin altına Türkçe harflerle okunuşunu yazdım (yeşil satır). Aşağıdaki sesleri bir kez oturtursan geri kalanı kolaylaşır.</p>
+  </div>
+  <div class="letters" id="letters"></div>
+  <div class="callout"><b>İyi haber:</b> Türkçedeki <b>ı</b> ve <b>ö</b> sesleri İngilizcede bolca var (about = ıbaut, first = först). Birçok dil bu sesleri öğrenmekte zorlanır, sen zaten biliyorsun. Okunuşlarda <b>u</b> harfini İngilizce "w" sesi için kullandım: what = uat, water = uotır.</div>
+  <div class="intro">
+    <h3>Zaten bildiğin kelimeler ve tuzaklar</h3>
+    <p class="muted">Düz çerçeveliler Türkçeyle hemen hemen aynı. Sarı çerçeveliler tuzak: Türkçede İngilizce sanılan ama orada işe yaramayan ya da başka anlama gelen kelimeler.</p>
+  </div>
+  <div class="loan" id="loan"></div>
+</section>
+
+<!-- KALIPLAR -->
+<section class="view" id="v-kaliplar" hidden>
+  <div class="intro">
+    <h2>Hayat kurtaran 10 kalıp</h2>
+    <p class="muted">Gramer öğrenmeye vaktin yok, kalıp öğren. Boşluğa kelimeyi koy, iş görür. Seyahatte konuşmaların %80'i bu kalıplarla döner.</p>
+  </div>
+  <div class="patterns" id="patterns"></div>
+  <div class="callout"><b>Kibarlık kelimelerle kurulur.</b> İngilizcede "siz" yok; kibarlığı <b>please</b>, <b>could</b> ve <b>would</b> sağlar. "I want a coffee" kaba kaçar; <b>"Can I have a coffee, please?"</b> ya da <b>"I'd like a coffee, please."</b> de. Her isteğin sonuna "please", her yardımın ardından "thank you".</div>
+</section>
+
+<!-- IFADELER -->
+<section class="view" id="v-ifadeler" hidden>
+  <div class="intro">
+    <h2>İfadeler</h2>
+    <p class="muted voice" id="voiceNote">Hoparlör düğmesi cihazının sesini kullanır.</p>
+  </div>
+  <div class="chips" id="chips" role="toolbar" aria-label="Konular"></div>
+  <div id="topicBody" style="display:grid;gap:18px"></div>
+</section>
+
+<!-- KARTLAR -->
+<section class="view" id="v-kartlar" hidden>
+  <div class="intro">
+    <h2>Kartlar</h2>
+    <p class="muted">Karta dokun, cevabı gör. "Biliyorum" dediklerin işaretlenir ve ifadeler listesinde de görünür.</p>
+  </div>
+  <div class="fc-bar">
+    <select id="fcTopic" aria-label="Kart konusu"></select>
+    <select id="fcDir" aria-label="Kart yönü">
+      <option value="tr">Türkçe → İngilizce</option>
+      <option value="bs">İngilizce → Türkçe</option>
+    </select>
+    <label class="toggle"><input type="checkbox" id="fcUnknown" checked> Sadece bilmediklerim</label>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="fcProg"></i></div>
+  <div id="fcArea"></div>
+</section>
+
+<!-- TEST -->
+<section class="view" id="v-test" hidden>
+  <div class="intro">
+    <h2>Test</h2>
+    <p class="muted">10 soru. Türkçesini gördüğün ifadenin İngilizcesini seç. Hedef: 8. haftada karışık testte %80.</p>
+  </div>
+  <div class="fc-bar">
+    <select id="qTopic" aria-label="Test konusu"></select>
+    <button class="btn primary" id="qStart">Testi başlat</button>
+  </div>
+  <div id="qArea"></div>
+</section>
+
+<!-- BILGI -->
+<section class="view" id="v-bilgi" hidden>
+  <div class="intro">
+    <h2>Yol bilgisi</h2>
+    <p class="muted">Kurallar ve fiyatlar değişebilir; yola çıkmadan önce kiralama şirketin ve resmî kaynaklarla teyit et.</p>
+  </div>
+  <div class="warn"><h3>Mayın uyarısı</h3><p style="margin-top:6px">Savaştan kalan mayınlar kırsal bölgelerde hâlâ var. Asfalt ve işaretli patikalardan ayrılma, terk edilmiş evlere ve bakımsız arazilere girme. Kırmızı üçgen içinde kafatası ve <b>"Pazi, mine!"</b> (Dikkat, mayın!) yazan tabela gördüğün yere asla girme.</p></div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>Bosna'da İngilizce ne kadar işe yarar?</h3>
+      <ul class="facts" style="margin-top:12px">
+        <li>Gençler, oteller, kiralama şirketleri ve turistik restoranlar İngilizceyi rahat konuşur.</li>
+        <li>Yaşlılar ve küçük kasabalarda İngilizce az bilinir; Almanca daha yaygın olabilir. Basit kelimeler, yavaş konuşma ve el kol işareti işini görür.</li>
+        <li>Saraybosna ve Mostar'ın turistik bölgelerinde Türkçe bilen esnafa da rastlarsın.</li>
+        <li>Tabelalar ve menüler Boşnakça (turistik yerlerde İngilizcesi de olur). Sırp Cumhuriyeti bölgesinde tabelalar Kiril alfabesiyle de yazılabilir.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Kalp kazanan 8 Boşnakça kelime</h3>
+      <p class="muted" style="margin-top:6px;font-size:.9rem">İngilizce konuşacaksın ama selamı yerel dilde vermek çok kapı açar.</p>
+      <div class="list" style="margin-top:10px" id="localWords"></div>
+    </div>
+    <div class="panel">
+      <h3>Acil numaralar</h3>
+      <div class="nums" style="margin-top:12px">
+        <div><b>112</b><span>Genel acil</span></div>
+        <div><b>122</b><span>Polis</span></div>
+        <div><b>123</b><span>İtfaiye</span></div>
+        <div><b>124</b><span>Ambulans</span></div>
+        <div><b>1282</b><span>Yol yardımı BIHAMK</span></div>
+        <div><b>1288</b><span>Yol yardımı AMS RS</span></div>
+      </div>
+      <p class="muted" style="margin-top:10px;font-size:.88rem">Telefonuna şimdiden kaydet. Kiralama sözleşmesindeki şirketin 7/24 hattını da ekle.</p>
+    </div>
+    <div class="panel">
+      <h3>Para: konvertibilna marka</h3>
+      <ul class="facts" style="margin-top:12px">
+        <li>Para birimi KM (BAM); İngilizcede "marks" ya da "KM" denir. Euro'ya sabit: <b>1 € = 1,95583 KM</b>, kafadan hesap için 1 € ≈ 2 KM.</li>
+        <li>Euro birçok yerde geçer ama para üstü KM gelir. Pazar, küçük dükkan ve köftecide nakit taşı.</li>
+        <li>Bahşiş: restoranda hesabı yuvarla ya da %10 bırak.</li>
+      </ul>
+      <div class="conv" style="margin-top:14px">
+        <label for="km">KM<input id="km" type="number" inputmode="decimal" value="20" min="0" step="any"></label>
+        <span aria-hidden="true">=</span>
+        <label for="eur">Euro<input id="eur" type="number" inputmode="decimal" min="0" step="any"></label>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Kış sürüşü (Ocak yolculuğu)</h3>
+      <ul class="facts" style="margin-top:12px">
+        <li>Kış lastiği 15 Kasım – 15 Nisan arası zorunlu; dağ yollarında zincir bulundur. Kiralarken sor: <i>"Does it have winter tyres?"</i></li>
+        <li>Farlar gündüz de açık (kısa far) olmalı.</li>
+        <li>Alkol sınırı 0,3 promil. Hiç içmeden sürmek en güvenlisi.</li>
+        <li>Hız sınırları yaklaşık: şehir içi 50, şehir dışı 80, ekspres yol 100, otoyol 130 km/s. Tabelaya uy.</li>
+        <li>Sisli vadiler ve buzlu dağ geçitlerine karşı rotanı gündüze planla.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Araba kiralarken</h3>
+      <ul class="facts" style="margin-top:12px">
+        <li>Türk ehliyetinin kabul edilip edilmediğini şirkete önceden yaz; garanti olsun diye uluslararası sürücü belgesi al.</li>
+        <li>Hırvatistan, Karadağ veya Sırbistan'a geçeceksen yazılı sınır izni ve yeşil kart (green card) iste.</li>
+        <li>Teslim alırken aracın etrafını ve lastikleri videoya çek; çizikleri göster: <i>"There's a scratch here."</i></li>
+        <li>Depozito kredi kartından bloke edilir; banka kartı çoğu zaman geçmez.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Tabelalarda göreceğin Boşnakça</h3>
+      <div class="list" style="margin-top:10px" id="signWords"></div>
+    </div>
+    <div class="panel">
+      <h3>Kulak aşinalığı</h3>
+      <ul class="facts" style="margin-top:12px">
+        <li><b>BBC Learning English</b> (YouTube): kısa, yavaş, net İngilizce.</li>
+        <li><b>Easy English</b> (YouTube): sokak röportajları, altyazılı; gerçek konuşma hızına alışırsın.</li>
+        <li>Bosna seyahat vlogları: "Sarajevo travel guide", "Mostar travel" diye ara. Hem dili hem rotayı öğrenirsin.</li>
+        <li>Telefonuna Google Çeviri'nin İngilizce ve Boşnakça çevrimdışı paketlerini ve çevrimdışı haritayı indir. Kamera ile menü çevirisi işe yarar.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Görgü ve günlük hayat</h3>
+      <ul class="facts" style="margin-top:12px">
+        <li>Türkler genelde sıcak karşılanır.</li>
+        <li>Bosna kahvesi bir ritüeldir: cezve (džezva), fincan, kesme şeker ve lokum. Acele etme.</li>
+        <li>Eve davet edilirsen ayakkabını çıkar, tatlı ya da kahve götür.</li>
+        <li>Camilere girerken omuz ve diz örtülü olmalı; kadınlar başörtüsü taşısın.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Telefon ve internet</h3>
+      <ul class="facts" style="margin-top:12px">
+        <li>Bosna AB dışında; Türk hattında yurt dışı paketi almazsan veri pahalıya gelir.</li>
+        <li>Yerel SIM: BH Telecom, m:tel veya HT Eronet turist paketleri. Pasaportla alınır.</li>
+        <li>Sorman gereken: <i>"Can I get a SIM card with mobile data?"</i></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</div></main>
+<div id="toast" role="status" hidden></div>
+
+<script>
+/* ---------- content ---------- */
+const TOPICS = [
+{ id:'temel', name:'Temel & nezaket', blurb:'Her gün, her yerde kullanacağın kelimeler. İlk haftanın hedefi.',
+  items:[
+  ['Hello! / Hi!','helou / hay','Merhaba'],
+  ['Good morning.','gud morning','Günaydın'],
+  ['Good evening.','gud iivning','İyi akşamlar'],
+  ['Goodbye. / Bye!','gudbay / bay','Hoşça kalın'],
+  ['Good night.','gud nayt','İyi geceler'],
+  ['Thank you. / Thanks a lot.','tenk yu / tenks ı lot','Teşekkürler / Çok teşekkürler','"th" için dil ucunu dişlerin arasına koy; "tenk" de anlaşılır.'],
+  ['You\'re welcome.','yor uelkım','Rica ederim'],
+  ['Please.','pliiz','Lütfen','İngilizcede çok sık kullanılır; her isteğin sonuna ekle.'],
+  ['Excuse me.','ekskyuuz mi','Affedersiniz','Birine seslenirken ya da yol isterken.'],
+  ['Sorry.','sori','Pardon / Özür dilerim','Birine çarptığında ya da yanlış yaptığında.'],
+  ['Yes. / No.','yes / nou','Evet / Hayır'],
+  ['OK. / Sure.','okey / şur','Tamam / Tabii'],
+  ['Do you speak English?','du yu spiik ingliş','İngilizce konuşuyor musunuz?','Yaşlı birine soru sormadan önce bunu sor.'],
+  ['I don\'t understand.','ay dont andırstend','Anlamıyorum'],
+  ['Could you speak slowly, please?','kud yu spiik slouli pliiz','Yavaş konuşabilir misiniz?'],
+  ['Could you repeat that, please?','kud yu ripiit det pliiz','Tekrar eder misiniz?'],
+  ['Could you write it down?','kud yu rayt it daun','Yazar mısınız?'],
+  ['What does this mean?','uat daz dis miin','Bu ne demek?'],
+  ['I don\'t know.','ay dont nou','Bilmiyorum'],
+  ['No problem.','nou problım','Sorun değil']
+  ]},
+{ id:'sayilar', name:'Sayılar & zaman', blurb:'Fiyat, saat ve gün. Para birimi KM; İngilizcede "marks".',
+  items:[
+  ['one · two · three · four · five','uan · tu · trii · for · fayv','1 · 2 · 3 · 4 · 5'],
+  ['six · seven · eight · nine · ten','siks · sevın · eyt · nayn · ten','6 · 7 · 8 · 9 · 10'],
+  ['eleven · twelve · fifteen','ilevın · tuelv · fiftiin','11 · 12 · 15','13–19 arası "-teen" ile biter, vurgu sonda: fifTEEN.'],
+  ['twenty · thirty · fifty','tuenti · törti · fifti','20 · 30 · 50','Onlar "-ty" ile biter, vurgu başta: FIFty. 15 ile 50 karışır; emin değilsen yazdır.'],
+  ['a hundred · a thousand','ı handrıd · ı tauzınd','100 · 1000'],
+  ['How much is it?','hau maç iz it','Ne kadar?'],
+  ['It\'s ten marks.','its ten maarks','On mark','1 KM = 100 fening. Fiyatlar "15 KM" diye yazılır.'],
+  ['What time is it?','uat taym iz it','Saat kaç?'],
+  ['It\'s three o\'clock.','its trii ıklok','Saat üç'],
+  ['It\'s half past two.','its haaf paast tu','Saat iki buçuk'],
+  ['quarter past · quarter to','kuortır paast · kuortır tu','çeyrek geçe · çeyrek kala'],
+  ['today · tomorrow · yesterday','tıdey · tımorou · yestırdey','bugün · yarın · dün'],
+  ['morning · afternoon · evening','morning · aaftırnuun · iivning','sabah · öğleden sonra · akşam'],
+  ['Monday · Tuesday · Wednesday','mandey · tyuuzdey · uenzdey','Pazartesi · Salı · Çarşamba','Wednesday\'deki ilk "d" okunmaz.'],
+  ['Thursday · Friday · Saturday · Sunday','törzdey · fraydey · setırdey · sandey','Perşembe · Cuma · Cumartesi · Pazar'],
+  ['week · month','uiik · mant','hafta · ay']
+  ]},
+{ id:'yemek', name:'Yemek & kahve', blurb:'Köfteci (ćevabdžinica), börekçi ve esnaf lokantası. Menülerde yemek adları Boşnakça yazar, yanında İngilizcesi olur.',
+  dialog:{ title:'Köftecide', lines:[
+    ['Garson','Hi! What can I get you?','Merhaba! Ne alırsınız?'],
+    ['Sen','Ten ćevapi in somun with onions, please.','Somunda on ćevap, soğanlı lütfen.'],
+    ['Garson','Anything to drink?','İçecek bir şey?'],
+    ['Sen','A yoghurt and a glass of water, please.','Bir yoğurt ve bir bardak su lütfen.'],
+    ['Garson','Enjoy your meal!','Afiyet olsun!'],
+    ['Sen','Thank you. Can I have the bill, please? It was delicious!','Teşekkürler. Hesap lütfen. Çok lezzetliydi!']
+  ]},
+  items:[
+  ['A table for two, please.','ı teybıl for tu pliiz','İki kişilik masa lütfen'],
+  ['Can I see the menu, please?','ken ay sii dı menyu pliiz','Menüyü görebilir miyim?'],
+  ['What do you recommend?','uat du yu rekımend','Ne tavsiye edersiniz?'],
+  ['I\'ll have the ćevapi.','ayl hev dı çevapi','Ben ćevapi alayım','"I\'ll have ___" sipariş vermenin en kolay yolu.'],
+  ['Small or large portion?','smol or laarc porşın','Küçük mü büyük porsiyon mu?','Küçük porsiyon genelde 5, büyük 10 ćevap.'],
+  ['Does this contain pork?','daz dis kınteyn pork','Bunda domuz eti var mı?'],
+  ['No pork, please.','nou pork pliiz','Domuz eti olmasın lütfen'],
+  ['I don\'t drink alcohol.','ay dont drink elkıhol','Alkol içmiyorum'],
+  ['A glass of water, please.','ı glaas ıv uotır pliiz','Bir bardak su lütfen'],
+  ['Still or sparkling?','stil or spaarkling','Gazsız mı gazlı mı?'],
+  ['A Bosnian coffee, please.','ı bozniın kofi pliiz','Bir Bosna kahvesi lütfen','Cezvede, fincanla, lokumla gelir.'],
+  ['Without sugar.','uidaut şugır','Şekersiz'],
+  ['To take away, please.','tu teyk ıuey pliiz','Paket lütfen'],
+  ['Can I have the bill, please?','ken ay hev dı bil pliiz','Hesap lütfen','Amerikalılar "check" der; Avrupa\'da "bill".'],
+  ['Is service included?','iz sörvis inkluudıd','Servis dahil mi?'],
+  ['It was delicious!','it uaz diliişıs','Çok lezzetliydi!'],
+  ['Where is the toilet?','uer iz dı toylıt','Tuvalet nerede?']
+  ],
+  words:[
+  ['ćevapi: grilled minced meat','çevapi: grild minst miit','ızgara köfte','Somun denen pideyle ve çiğ soğanla gelir.'],
+  ['burek: meat pie','burek: miit pay','kıymalı börek','Bosna\'da "burek" sadece kıymalıdır.'],
+  ['sirnica: cheese pie','sirnitsa: çiiz pay','peynirli börek'],
+  ['zeljanica: spinach pie','zelyanitsa: spiniç pay','ıspanaklı börek'],
+  ['krompiruša: potato pie','krompiruşa: pıteytou pay','patatesli börek'],
+  ['bosanski lonac: Bosnian stew','bosanski lonats: bozniın styuu','Boşnak güveci'],
+  ['soup · salad','suup · selıd','çorba · salata'],
+  ['grilled · fried · baked','grild · frayd · beykt','ızgara · kızartma · fırında'],
+  ['chicken · beef · lamb · veal','çikın · biif · lem · viil','tavuk · dana · kuzu · dana (genç)','"lamb" sonundaki b okunmaz.'],
+  ['fish','fiş','balık'],
+  ['spicy · mild','spaysi · mayld','acılı · acısız'],
+  ['vegetarian','vecıteriın','vejetaryen'],
+  ['dessert','dizört','tatlı','"desert" (dezırt) çöl demek; tatlıda vurgu sonda.']
+  ]},
+{ id:'alisveris', name:'Alışveriş & market', blurb:'Pazar, market ve hediyelik eşya. Küçük yerlerde nakit KM taşı.',
+  dialog:{ title:'Pazarda', lines:[
+    ['Satıcı','Hello! Can I help you?','Merhaba! Yardımcı olabilir miyim?'],
+    ['Sen','How much is a kilo of apples?','Bir kilo elma ne kadar?'],
+    ['Satıcı','Two marks.','İki mark.'],
+    ['Sen','Two kilos, please.','İki kilo lütfen.'],
+    ['Satıcı','Anything else?','Başka bir şey?'],
+    ['Sen','No, that\'s all. Thank you!','Hayır, bu kadar. Teşekkürler!']
+  ]},
+  items:[
+  ['How much is this?','hau maç iz dis','Bu ne kadar?'],
+  ['Do you have ___?','du yu hev','___ var mı?'],
+  ['I\'m just looking, thanks.','aym cast luking tenks','Sadece bakıyorum, teşekkürler'],
+  ['Can I try it on?','ken ay tray it on','Deneyebilir miyim?'],
+  ['Do you have a bigger / smaller size?','du yu hev ı bigır / smolır sayz','Daha büyük / küçük beden var mı?'],
+  ['Can I pay by card?','ken ay pey bay kaard','Kartla ödeyebilir miyim?'],
+  ['Do you accept euros?','du yu ıksept yurouz','Euro kabul ediyor musunuz?'],
+  ['Cash only.','keş ounli','Sadece nakit'],
+  ['That\'s too expensive.','dets tu ikspensiv','Bu çok pahalı'],
+  ['Can you give me a discount?','ken yu giv mi ı diskaunt','İndirim yapabilir misiniz?','Saraybosna çarşısındaki hediyelik dükkanlarda pazarlık normaldir; markette değil.'],
+  ['I\'ll take it.','ayl teyk it','Bunu alıyorum'],
+  ['Do you need a bag?','du yu niid ı beg','Poşet ister misiniz?'],
+  ['Can I have a receipt?','ken ay hev ı risiit','Fiş alabilir miyim?','"receipt" içindeki p okunmaz.'],
+  ['Where is the nearest supermarket?','uer iz dı nirıst suupırmaarkıt','En yakın market nerede?'],
+  ['Is there an ATM near here?','iz der ın ey-ti-em nir hir','Yakında ATM var mı?']
+  ],
+  words:[
+  ['bread','bred','ekmek'],
+  ['milk','milk','süt'],
+  ['still water · sparkling water','stil uotır · spaarkling uotır','gazsız su · maden suyu'],
+  ['cheese','çiiz','peynir'],
+  ['eggs','egz','yumurta'],
+  ['fruit · vegetables','fruut · vecıtıbılz','meyve · sebze'],
+  ['sugar · salt','şugır · solt','şeker · tuz'],
+  ['open-air market','oupın er maarkıt','açık pazar'],
+  ['souvenir','suuvınir','hediyelik eşya'],
+  ['bag','beg','poşet, çanta'],
+  ['cash · card','keş · kaard','nakit · kart'],
+  ['a kilo · half a kilo','ı kiilou · haaf ı kiilou','bir kilo · yarım kilo'],
+  ['change','çeync','para üstü; bozuk para']
+  ]},
+{ id:'araba', name:'Araba & yol', blurb:'Kiralama ofisi, benzinlik, park, arıza ve kış koşulları.',
+  dialog:{ title:'Kiralama ofisinde', lines:[
+    ['Görevli','Hello, how can I help you?','Merhaba, nasıl yardımcı olabilirim?'],
+    ['Sen','Hi, I have a reservation under the name ___.','Merhaba, ___ adına rezervasyonum var.'],
+    ['Görevli','Your driving licence and passport, please.','Ehliyetiniz ve pasaportunuz lütfen.'],
+    ['Sen','Here you are. Is insurance included?','Buyurun. Sigorta dahil mi?'],
+    ['Görevli','Basic insurance, yes. Would you like full coverage?','Temel sigorta evet. Tam kasko ister misiniz?'],
+    ['Sen','Yes, please. Does the car have winter tyres?','Evet, lütfen. Arabada kış lastiği var mı?'],
+    ['Görevli','Yes. Please return it with a full tank.','Var. Lütfen depo dolu teslim edin.'],
+    ['Sen','OK, thank you!','Tamam, teşekkürler!']
+  ]},
+  items:[
+  ['I have a car reservation.','ay hev ı kaar rezırveyşın','Araba rezervasyonum var'],
+  ['I\'d like to rent a car.','ayd layk tu rent ı kaar','Araba kiralamak istiyorum'],
+  ['For seven days.','for sevın deyz','Yedi günlüğüne'],
+  ['How much is it per day?','hau maç iz it pör dey','Günlüğü ne kadar?'],
+  ['Is insurance included?','iz inşurıns inkluudıd','Sigorta dahil mi?'],
+  ['I\'d like full coverage.','ayd layk ful kavırıc','Tam kasko istiyorum','"Kasko" İngilizcede yok. "Full coverage" ya da "comprehensive insurance" de.'],
+  ['How much is the deposit?','hau maç iz dı dipozit','Depozito ne kadar?'],
+  ['Here\'s my driving licence.','hirz may drayving laysıns','İşte ehliyetim'],
+  ['Is it petrol or diesel?','iz it petrıl or diizıl','Benzinli mi dizel mi?','Benzin: Avrupa\'da "petrol", Amerika\'da "gas".'],
+  ['Does it have winter tyres?','daz it hev uintır tayırz','Kış lastiği var mı?'],
+  ['Are there snow chains in the car?','aar der snou çeynz in dı kaar','Arabada kar zinciri var mı?'],
+  ['There\'s a scratch here.','derz ı skreç hir','Burada bir çizik var','Teslim alırken hasarları göstermek için.'],
+  ['Is Serbia OK with this car?','iz sörbiı okey uid dis kaar','Bu arabayla Sırbistan\'a gidebilir miyim?','Cevap "yes" ise sözleşmeye de yazdır.'],
+  ['Please write it on the paper.','pliiz rayt it on dı peypır','Lütfen kâğıda yazın','Çizikler, yakıt, Sırbistan izni, tam kasko: hepsi sözleşmede yazsın.'],
+  ['Can you sign that the car is OK?','ken yu sayn det dı kaar iz okey','Arabanın sorunsuz olduğunu imzalar mısınız?','Teslim ederken imzalat; depozito tartışmasını önler.'],
+  ['Can I return the car at the airport?','ken ay ritörn dı kaar et di erport','Arabayı havalimanında bırakabilir miyim?'],
+  ['Can I take the car across the border?','ken ay teyk dı kaar ıkros dı bordır','Arabayla sınırı geçebilir miyim?'],
+  ['Where is the nearest petrol station?','uer iz dı nirıst petrıl steyşın','En yakın benzinlik nerede?'],
+  ['Fill it up, please.','fil it ap pliiz','Fulleyin lütfen','Benzinliklerde çoğu zaman görevli doldurur.'],
+  ['Fifty marks, please.','fifti maarks pliiz','50 marklık lütfen'],
+  ['Where can I park?','uer ken ay paark','Nereye park edebilirim?'],
+  ['Do I have to pay for parking here?','du ay hev tu pey for paarking hir','Burada park ücretli mi?'],
+  ['How do I get to the motorway?','hau du ay get tu dı moutıruey','Otoyola nasıl giderim?'],
+  ['Is the road open?','iz dı roud oupın','Yol açık mı?','Kışın dağ geçitleri için sor.'],
+  ['The car has broken down.','dı kaar hez broukın daun','Araba bozuldu'],
+  ['I have a flat tyre.','ay hev ı flet tayır','Lastiğim patladı'],
+  ['A warning light is on.','ı uorning layt iz on','Arıza lambası yandı'],
+  ['I\'ve had an accident.','ayv hed ın eksidınt','Kaza yaptım'],
+  ['I need a tow truck.','ay niid ı tou trak','Çekici lazım']
+  ],
+  words:[
+  ['driving licence','drayving laysıns','ehliyet'],
+  ['full tank · empty','ful tenk · empti','depo dolu · boş'],
+  ['unleaded · diesel','anledıd · diizıl','kurşunsuz · dizel'],
+  ['toll','toul','otoyol ücreti'],
+  ['speed limit','spiid limit','hız sınırı'],
+  ['roundabout','raundıbaut','döner kavşak (göbek)'],
+  ['one-way street','uan uey striit','tek yön'],
+  ['scratch · dent','skreç · dent','çizik · göçük'],
+  ['spare tyre','sper tayır','stepne'],
+  ['warning triangle','uorning trayengıl','reflektör'],
+  ['headlights','hedlayts','farlar'],
+  ['car park','kaar paark','otopark','"Otopark" İngilizce değil. Amerika\'da "parking lot".']
+  ]},
+{ id:'gezme', name:'Gezi & yön', blurb:'Yol sorma, bilet, taksi ve görülecek yerler.',
+  dialog:{ title:'Mostar\'da yol sormak', lines:[
+    ['Sen','Excuse me, how do I get to the Old Bridge?','Affedersiniz, Eski Köprü\'ye nasıl giderim?'],
+    ['Yoldan geçen','Go straight on, then turn left at the crossroads.','Düz gidin, sonra kavşakta sola dönün.'],
+    ['Sen','Is it far?','Uzak mı?'],
+    ['Yoldan geçen','No, it\'s about five minutes on foot.','Hayır, yürüyerek beş dakika kadar.'],
+    ['Sen','Thank you so much!','Çok teşekkürler!'],
+    ['Yoldan geçen','You\'re welcome.','Rica ederim.']
+  ]},
+  items:[
+  ['Where is ___?','uer iz','___ nerede?'],
+  ['How do I get to ___?','hau du ay get tu','___\'e nasıl giderim?'],
+  ['Is it far?','iz it faar','Uzak mı?'],
+  ['Can I walk there?','ken ay uook der','Yürüyerek gidilir mi?','"walk" içindeki l okunmaz.'],
+  ['left · right · straight on','left · rayt · streyt on','sol · sağ · düz'],
+  ['Turn left / right.','törn left / rayt','Sola / sağa dönün'],
+  ['Go straight on.','gou streyt on','Düz gidin'],
+  ['at the crossroads · at the traffic lights','et dı krosroudz · et dı trefik layts','kavşakta · ışıklarda'],
+  ['near · far','nir · faar','yakın · uzak'],
+  ['How much is the ticket?','hau maç iz dı tikıt','Bilet ne kadar?'],
+  ['What time does it open?','uat taym daz it oupın','Kaçta açılıyor?'],
+  ['Can I take photos?','ken ay teyk foutouz','Fotoğraf çekebilir miyim?'],
+  ['Could you take a photo of us?','kud yu teyk ı foutou ıv as','Bizim fotoğrafımızı çeker misiniz?'],
+  ['Where is the bus station?','uer iz dı bas steyşın','Otogar nerede?'],
+  ['A ticket to Mostar, please.','ı tikıt tu mostar pliiz','Mostar\'a bir bilet lütfen'],
+  ['One way or return?','uan uey or ritörn','Tek yön mü gidiş-dönüş mü?'],
+  ['How much to the airport?','hau maç tu di erport','Havalimanına ne kadar? (taksi)'],
+  ['Could you use the meter, please?','kud yu yuuz dı miitır pliiz','Taksimetreyi açar mısınız?']
+  ],
+  words:[
+  ['bridge','bric','köprü','Old Bridge (Mostar), Sokollu Mehmed Paşa Köprüsü (Višegrad).'],
+  ['mosque · church','mosk · çörç','cami · kilise'],
+  ['fortress','fortrıs','kale'],
+  ['museum','myuziım','müze','Vurgu ortada: muSEum.'],
+  ['waterfall','uotırfol','şelale','Kravica ve Jajce şelaleleri.'],
+  ['river · lake','rivır · leyk','nehir · göl'],
+  ['mountain','mauntın','dağ'],
+  ['old town','ould taun','eski şehir'],
+  ['cable car','keybıl kaar','teleferik','Trebević teleferiği Saraybosna\'yı tepeden gösterir.'],
+  ['guided tour','gaydıd tur','rehberli tur'],
+  ['entrance · exit','entrıns · eksit','giriş · çıkış'],
+  ['train station','treyn steyşın','tren garı']
+  ]},
+{ id:'otel', name:'Otel & konaklama', blurb:'Giriş, çıkış ve odada bir şey çalışmadığında.',
+  items:[
+  ['I have a reservation under ___.','ay hev ı rezırveyşın andır','___ adına rezervasyonum var'],
+  ['Do you have a room available?','du yu hev ı ruum ıveylıbıl','Boş odanız var mı?'],
+  ['For two people, three nights.','for tu piipıl, trii nayts','İki kişi, üç gece'],
+  ['Is breakfast included?','iz brekfıst inkluudıd','Kahvaltı dahil mi?'],
+  ['What\'s the Wi-Fi password?','uats dı uayfay paasuörd','Wi-Fi şifresi ne?'],
+  ['The heating doesn\'t work.','dı hiiting dazınt uörk','Isıtma çalışmıyor'],
+  ['There\'s no hot water.','derz nou hot uotır','Sıcak su yok'],
+  ['Could I have an extra blanket?','kud ay hev ın ekstrı blenkıt','Bir battaniye daha alabilir miyim?'],
+  ['What time is check-out?','uat taym iz çekaut','Çıkış saati kaçta?'],
+  ['Can I leave my luggage here?','ken ay liiv may lagıc hir','Bavulumu burada bırakabilir miyim?'],
+  ['Could you call a taxi for me?','kud yu kol ı teksi for mi','Bana taksi çağırır mısınız?'],
+  ['Is there parking?','iz der paarking','Otopark var mı?']
+  ]},
+{ id:'acil', name:'Acil & sağlık', blurb:'Umarız hiç lazım olmaz. Yine de bunları ezberle.',
+  items:[
+  ['Help!','help','İmdat!','Boşnakçası: Upomoć! (upomoç)'],
+  ['Call an ambulance!','kol ın embyulıns','Ambulans çağırın!'],
+  ['Call the police!','kol dı pıliis','Polisi çağırın!'],
+  ['I need a doctor.','ay niid ı doktır','Doktor lazım'],
+  ['Where is the hospital?','uer iz dı hospitıl','Hastane nerede?'],
+  ['Where is the pharmacy?','uer iz dı faarmısi','Eczane nerede?','Tabelada "Apoteka" yazar.'],
+  ['I have a headache / stomach ache / toothache.','ay hev ı hedeyk / stamık eyk / tuuteyk','Başım / midem / dişim ağrıyor'],
+  ['I don\'t feel well.','ay dont fiil uel','Kendimi iyi hissetmiyorum'],
+  ['I\'m allergic to ___.','aym ılörcik tu','___\'e alerjim var'],
+  ['I\'ve lost my passport.','ayv lost may paaspoort','Pasaportumu kaybettim'],
+  ['My wallet has been stolen.','may uolıt hez biin stoulın','Cüzdanım çalındı'],
+  ['Where is the Turkish embassy?','uer iz dı törkiş embısi','Türkiye Büyükelçiliği nerede?']
+  ]},
+{ id:'sohbet', name:'Sohbet', blurb:'Kendini tanıtmak ve sıcak bir sohbet açmak için.',
+  items:[
+  ['How are you?','hau aar yu','Nasılsınız?'],
+  ['I\'m fine, thanks. And you?','aym fayn tenks. end yu','İyiyim, teşekkürler. Ya siz?'],
+  ['What\'s your name?','uats yor neym','Adınız ne?'],
+  ['My name is ___.','may neym iz','Adım ___'],
+  ['Nice to meet you.','nays tu miit yu','Memnun oldum'],
+  ['Where are you from?','uer aar yu from','Nerelisiniz?'],
+  ['I\'m from Türkiye.','aym from türkiye','Türkiye\'denim','"Turkey" (törki) de herkesçe anlaşılır.'],
+  ['It\'s my first time in Bosnia.','its may först taym in bozniı','Bosna\'ya ilk kez geliyorum'],
+  ['My English isn\'t very good.','may ingliş izınt veri gud','İngilizcem çok iyi değil','Bunu baştan söylersen karşındaki yavaşlar.'],
+  ['It\'s beautiful here.','its byuutıfıl hir','Burası çok güzel'],
+  ['Have a nice day!','hev ı nays dey','İyi günler!'],
+  ['See you!','sii yu','Görüşürüz!'],
+  ['Cheers!','çirz','Şerefe! (ayrıca: sağ ol)','İngilizler "cheers"i "teşekkürler" anlamında da kullanır.'],
+  ['Have a good trip!','hev ı gud trip','İyi yolculuklar!']
+  ]}
+];
+
+const LETTERS = [
+  ['th','t~s','Sessiz th: dil ucunu dişlerin arasına koy, üfle. <i>think, thanks, three</i>'],
+  ['th','d~z','Sesli th: aynı yer, ses titreşir. <i>this, the, there</i> (okunuşlarda "d")'],
+  ['w','u','Dudakları yuvarla, "v" deme: <i>water</i> (uotır) · <i>where</i> (uer)'],
+  ['v','v','Türkçe v ile aynı: <i>very</i> (veri) · <i>seven</i> (sevın)'],
+  ['r','r','Dil damağa değmez, titremez; kelime sonunda çok hafif: <i>car</i> (kaar)'],
+  ['ə','ı','Vurgusuz hecelerde Türkçe ı: <i>about</i> (ıbaut) · <i>problem</i> (problım)'],
+  ['ɜː','ö','Türkçe ö\'ye yakın: <i>first</i> (först) · <i>work</i> (uörk) · <i>turn</i> (törn)'],
+  ['ii / i','uzun / kısa','Anlam değişir: <i>sheep</i> (şiip) koyun · <i>ship</i> (şip) gemi'],
+  ['æ','e~a','Ağzını açıp "e" de: <i>bag</i> (beg) · <i>have</i> (hev) · <i>cash</i> (keş)'],
+  ['-ed','t / d / ıd','<i>worked</i> (uörkt) · <i>opened</i> (oupınd) · <i>included</i> (inkluudıd)'],
+  ['sessiz','—','Bazı harfler okunmaz: <i>know</i> (nou) · <i>hour</i> (auır) · <i>receipt</i> (risiit) · <i>walk</i> (uook)'],
+  ['-ng','n(g)','Sondaki g yutulur, burundan: <i>morning</i>, <i>parking</i>'],
+  ['vurgu','BÜYÜK','Bir hece güçlü okunur: <i>muSEum</i> · <i>reserVAtion</i> · <i>fifTEEN</i> ↔ <i>FIFty</i>']
+];
+
+const LOANS = [
+  ['taxi','taksi'],['hotel','otel'],['restaurant','restoran'],['menu','menü'],['toilet','tuvalet'],['bus','otobüs'],
+  ['passport','pasaport'],['police','polis'],['doctor','doktor'],['museum','müze'],['reservation','rezervasyon'],['credit card','kredi kartı'],
+  ['internet','internet'],['camera','kamera'],['salad','salata'],['chocolate','çikolata'],['ticket','bilet (tiket değil)'],['station','istasyon'],
+  ['kasko → full coverage','"kasko" İngilizce değil',1],['otopark → car park','"otopark" anlaşılmaz',1],['benzin → petrol','Amerika\'da "gas"',1],['fiş → receipt','risiit',1],
+  ['fulleyin → fill it up','fil it ap',1],['AVM → shopping mall','şoping mool',1],['magazine ≠ mağaza','magazine = dergi; mağaza = shop',1],['sympathetic ≠ sempatik','sempatik = nice, friendly',1],
+  ['pension ≠ pansiyon','pension = emekli maaşı; pansiyon = guesthouse',1],['actual ≠ aktüel','actual = gerçek',1]
+];
+
+const PATTERNS = [
+  ['Can I have ___, please?','___ alabilir miyim?','Can I have a coffee, please? · Can I have the bill?'],
+  ['I\'d like ___ / I\'d like to ___.','___ istiyorum (kibarca).','I\'d like a room. · I\'d like to rent a car.'],
+  ['Do you have ___?','___ var mı? (sizde)','Do you have a map? · Do you have winter tyres?'],
+  ['Is there ___ near here?','Yakında ___ var mı?','Is there a pharmacy near here? · Is there an ATM near here?'],
+  ['Where is ___?','___ nerede?','Where is the toilet? · Where is the Old Bridge?'],
+  ['How much is ___?','___ ne kadar?','How much is the ticket? · How much is it per day?'],
+  ['Could you ___, please?','___ yapabilir misiniz?','Could you repeat that? · Could you call a taxi?'],
+  ['I need ___.','___ lazım.','I need a doctor. · I need a tow truck.'],
+  ['Is ___ included?','___ dahil mi?','Is breakfast included? · Is insurance included?'],
+  ['How do I get to ___?','___\'e nasıl giderim?','How do I get to the airport? · How do I get to Mostar?']
+];
+
+const LOCAL = [
+  ['Dobar dan.','dobar dan','İyi günler (en güvenli selam)'],
+  ['Merhaba. / Selam.','merhaba / selam','Bosna\'da bunlar da kullanılır'],
+  ['Hvala.','hvala','Teşekkürler'],
+  ['Molim.','molim','Lütfen / Rica ederim'],
+  ['Izvinite.','izvinite','Affedersiniz'],
+  ['Koliko košta?','koliko koşta','Ne kadar?'],
+  ['Prijatno!','priyatno','Afiyet olsun'],
+  ['Doviđenja.','dovicenya','Hoşça kalın']
+];
+const SIGNS = [
+  ['Izlaz · Ulaz','izlaz · ulaz','Çıkış · Giriş'],
+  ['Centar','tsentar','Şehir merkezi'],
+  ['Naplata putarine','naplata putarine','Otoyol gişesi'],
+  ['Zabranjeno parkiranje','zabranyeno parkiranye','Park yasak'],
+  ['Jednosmjerna ulica','yednosmyerna ulitsa','Tek yön'],
+  ['Radovi na putu','radovi na putu','Yol çalışması'],
+  ['Benzinska pumpa','benzinska pumpa','Benzinlik'],
+  ['Apoteka','apoteka','Eczane'],
+  ['Otvoreno · Zatvoreno','otvoreno · zatvoreno','Açık · Kapalı'],
+  ['Pazi, mine!','pazi mine','Dikkat, mayın! Asla girme.']
+];
+
+const WEEKS = [
+  { t:'Sesler ve ilk kelimeler', topics:['temel'], tasks:['Telaffuz sayfasındaki 13 sesi örnekleriyle yüksek sesle oku','Zaten bildiğin kelimelere ve tuzaklara göz at','Temel & nezaket ifadelerinin hepsini kartlarla çalış','Aynada 1 dakika: Hello, Excuse me, Thank you, Sorry, Goodbye'] },
+  { t:'Sayılar, para, saat', topics:['sayilar'], tasks:['1\'den 100\'e kadar say; -teen ve -ty farkını vurguyla çalış','"How much is it?" sorup cevabı mark olarak söyle','Saatleri çalış: o\'clock, half past, quarter past/to','Temel + Sayılar testinde %70\'i geç'] },
+  { t:'Yemek ve kahve', topics:['yemek'], tasks:['Köfteci diyaloğunu iki rolde 3 kez oku','Menü kelimelerinden 10 tanesini ezberle','"Does this contain pork?" ve "I don\'t drink alcohol" refleks olsun','Kendi siparişini kur: I\'ll have + yemek + içecek + please'] },
+  { t:'Alışveriş ve market', topics:['alisveris'], tasks:['Pazar diyaloğunu oku, meyve ve kiloyu değiştirerek tekrarla','Market kelimelerini kartlarla çalış','Ödeme cümleleri: card, cash, euros, receipt','Yol bilgisi sayfasında KM ↔ € hesaplamayı dene'] },
+  { t:'Araba kiralama ve yol', topics:['araba'], tasks:['Kiralama diyaloğunu ezberden canlandır','Araç kelimelerini kartlarla çalış (scratch, dent, spare tyre)','Kış ifadeleri: winter tyres, snow chains, Is the road open?','Benzinlik ve arıza cümlelerini sesli oku; acil numaraları kaydet'] },
+  { t:'Gezi, yön ve konaklama', topics:['gezme','otel'], tasks:['Yol sorma diyaloğunu oku; left, right, straight on refleks olsun','Otel ifadelerini çalış (heating, hot water, Wi-Fi)','Rotanı planla ve her durak için "How do I get to ___?" kur','Gezi + Otel testinde %70\'i geç'] },
+  { t:'Sohbet ve acil durumlar', topics:['sohbet','acil'], tasks:['30 saniyelik tanıtım: isim, nereli, ilk kez geldiğin, İngilizcen','Acil & sağlık ifadelerini ezberle','Yol bilgisindeki 8 Boşnakça kelimeyi öğren','Kartlar: tüm konular, sadece bilmediklerim'] },
+  { t:'Genel tekrar ve prova', topics:[], tasks:['Karışık testte %80\'i geç','4 diyaloğu ezberden canlandır','Çevrimdışı çeviri (İngilizce + Boşnakça) ve harita indir','Kiralama şirketine ehliyet, sınır izni ve kış lastiğini İngilizce e-postayla teyit ettir'] }
+];
+
+/* ---------- helpers & storage ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+const known = new Set(load('en-known', []));
+const planDone = new Set(load('en-plan', []));
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true, 3200); }
+
+const ITEMS = [];
+TOPICS.forEach(tp => {
+  tp.items.forEach((x,i) => ITEMS.push({id:tp.id+'-'+i, topic:tp.id, b:x[0], p:x[1], t:x[2], n:x[3]}));
+  (tp.words||[]).forEach((x,i) => ITEMS.push({id:tp.id+'-w'+i, topic:tp.id, b:x[0], p:x[1], t:x[2], n:x[3], word:true}));
+});
+const SAY = {}; let sayN = 0;
+function sayKey(text, lang){ const k = 's'+(sayN++); SAY[k] = {text, lang: lang||'en'}; return k; }
+
+/* ---------- speech ---------- */
+let voiceEn = null, voiceBs = null;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices();
+  voiceEn = vs.find(v=>/^en[-_]GB/i.test(v.lang)) || vs.find(v=>/^en[-_]US/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null;
+  voiceBs = vs.find(v=>/^bs/i.test(v.lang)) || vs.find(v=>/^hr/i.test(v.lang)) || vs.find(v=>/^sr/i.test(v.lang)) || null;
+  const n = $('#voiceNote');
+  if(n) n.textContent = voiceEn
+    ? 'Hoparlör düğmesi cihazındaki "' + voiceEn.name + '" sesini kullanır (' + voiceEn.lang + '). Dinle, durdur, aynı ritimle tekrar et.'
+    : 'Hoparlör düğmesi cihazının İngilizce sesini kullanır. Ses çıkmazsa okunuş satırı (yeşil) rehberin.';
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(item){
+  if(!('speechSynthesis' in window)){ toast('Bu tarayıcı sesli okumayı desteklemiyor.'); return; }
+  let text = item.text;
+  if(item.lang === 'en') text = text.replace(/^[^:]+:\s*/, m => /[ćčšžđ]/i.test(m) ? '' : m);
+  const clean = text.replace(/_{2,}/g,'').replace(/\s·\s/g,', ').replace(/\s\/\s/g,', ').replace(/\s+/g,' ').trim();
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(clean);
+  const v = item.lang === 'bs' ? voiceBs : voiceEn;
+  u.lang = v ? v.lang : (item.lang === 'bs' ? 'hr-HR' : 'en-GB');
+  if(v) u.voice = v;
+  u.rate = 0.85;
+  speechSynthesis.speak(u);
+}
+
+const ICON_SAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const ICON_SAY_BTN = ICON_SAY.replace('aria-hidden','width="18" height="18" aria-hidden');
+const ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+/* ---------- routing ---------- */
+const VIEWS = ['plan','telaffuz','kaliplar','ifadeler','kartlar','test','bilgi'];
+function route(){
+  const h = location.hash.replace('#','');
+  const v = VIEWS.includes(h) ? h : 'plan';
+  VIEWS.forEach(x => $('#v-'+x).hidden = x !== v);
+  document.querySelectorAll('#tabs a').forEach(a => {
+    if(a.getAttribute('href') === '#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+  });
+  if(v === 'kartlar' && !fc.deck.length && !fc.total) buildDeck();
+  window.scrollTo({top:0});
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- countdown ---------- */
+function isoDate(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function todayMid(){ const d=new Date(); d.setHours(0,0,0,0); return d; }
+let currentWeek = 1;
+function updateCount(){
+  const v = $('#tripDate').value; if(!v) return;
+  const [y,m,d] = v.split('-').map(Number);
+  const trip = new Date(y, m-1, d);
+  const today = todayMid();
+  const left = Math.round((trip - today)/864e5);
+  const start = new Date(trip); start.setDate(start.getDate()-56);
+  const since = Math.round((today - start)/864e5);
+  currentWeek = since < 0 ? 0 : Math.min(8, Math.floor(since/7)+1);
+  $('#daysLeft').textContent = left >= 0 ? left : '0';
+  $('#daysLabel').textContent = left > 0 ? 'gün kaldı' : (left === 0 ? 'bugün yola çıkıyorsun' : 'Have a good trip!');
+  $('#weekNow').textContent = currentWeek === 0 ? '–' : currentWeek+'/8';
+  renderWeeks();
+}
+(function initDate(){
+  const saved = load('en-trip', null);
+  const def = todayMid(); def.setDate(def.getDate()+60);
+  $('#tripDate').value = saved || isoDate(def);
+  $('#tripDate').addEventListener('change', e => { save('en-trip', e.target.value); updateCount(); });
+})();
+
+/* ---------- plan ---------- */
+function renderWeeks(){
+  const topicName = id => TOPICS.find(t=>t.id===id).name;
+  $('#weeks').innerHTML = WEEKS.map((w,i) => {
+    const n = i+1;
+    const doneCount = w.tasks.filter((_,j)=>planDone.has('w'+n+'-'+j)).length;
+    const all = doneCount === w.tasks.length;
+    const links = w.topics.length
+      ? w.topics.map(t=>`<button class="btn ghost" data-go-topic="${t}">${esc(topicName(t))} ifadeleri</button>`).join('') + `<button class="btn ghost" data-go-cards="${w.topics[0]}">Kartlar</button>`
+      : `<button class="btn ghost" data-go-cards="all">Tüm kartlar</button><a class="btn ghost" href="#test">Karışık test</a>`;
+    return `<article class="week${n===currentWeek?' now':''}">
+      <div class="week-head">
+        <div><div class="wk">${n}. HAFTA</div><h3>${esc(w.t)}</h3></div>
+        ${n===currentWeek?'<span class="pill">Bu hafta</span>':''}${all?'<span class="pill done">Tamamlandı</span>':`<span class="wk">${doneCount}/${w.tasks.length}</span>`}
+      </div>
+      <ul class="tasks">${w.tasks.map((t,j)=>{ const id='w'+n+'-'+j; return `<li><label><input type="checkbox" id="${id}" data-task="${id}"${planDone.has(id)?' checked':''}><span>${esc(t)}</span></label></li>`; }).join('')}</ul>
+      <div class="week-foot">${links}</div>
+    </article>`;
+  }).join('');
+}
+$('#weeks').addEventListener('change', e => {
+  const id = e.target.dataset.task; if(!id) return;
+  e.target.checked ? planDone.add(id) : planDone.delete(id);
+  save('en-plan', [...planDone]);
+  renderWeeks();
+});
+$('#weeks').addEventListener('click', e => {
+  const t = e.target.closest('[data-go-topic]');
+  if(t){ curTopic = t.dataset.goTopic; renderTopic(); location.hash = 'ifadeler'; return; }
+  const c = e.target.closest('[data-go-cards]');
+  if(c){ $('#fcTopic').value = c.dataset.goCards; buildDeck(); location.hash = 'kartlar'; }
+});
+
+/* ---------- static sections ---------- */
+$('#letters').innerHTML = LETTERS.map(l => `<div class="letter"><div class="g">${esc(l[0])}<small>${l[1]==='—'?'':'≈ '+esc(l[1])}</small></div><div class="ex">${l[2]}</div></div>`).join('');
+$('#loan').innerHTML = LOANS.map(l => `<div${l[2]?' class="shift"':''}><b>${esc(l[0])}</b><span>${esc(l[1])}</span></div>`).join('');
+$('#patterns').innerHTML = PATTERNS.map(p => `<div class="pat"><div class="bs">${esc(p[0])}</div><div>${esc(p[1])}</div><div class="ex">${esc(p[2])}</div></div>`).join('');
+const miniRow = (x, lang) => `<div class="phr"><div><div class="bs">${esc(x[0])}</div><div class="pr">${esc(x[1])}</div></div><div class="tr">${esc(x[2])}</div><div class="acts"><button class="ic" data-say="${sayKey(x[0], lang)}" aria-label="Sesli oku: ${esc(x[0])}">${ICON_SAY}</button></div></div>`;
+$('#localWords').innerHTML = LOCAL.map(x => miniRow(x,'bs')).join('');
+$('#signWords').innerHTML = SIGNS.map(x => miniRow(x,'bs')).join('');
+
+/* ---------- phrases ---------- */
+let curTopic = load('en-topic', 'temel');
+if(!TOPICS.some(t=>t.id===curTopic)) curTopic = 'temel';
+function topicStats(id){ const its = ITEMS.filter(x=>x.topic===id); return [its.filter(x=>known.has(x.id)).length, its.length]; }
+function renderChips(){
+  $('#chips').innerHTML = TOPICS.map(t => { const [k,n] = topicStats(t.id); return `<button class="chip" data-topic="${t.id}" aria-pressed="${t.id===curTopic}">${esc(t.name)}<small>${k}/${n}</small></button>`; }).join('');
+}
+function phraseRow(x){
+  const k = known.has(x.id);
+  return `<div class="phr${k?' known':''}">
+    <div><div class="bs">${esc(x.b)}</div><div class="pr">${esc(x.p)}</div></div>
+    <div class="tr">${esc(x.t)}</div>
+    <div class="acts"><button class="ic" data-say="${sayKey(x.b)}" aria-label="Sesli oku: ${esc(x.b)}">${ICON_SAY}</button><button class="ic know" data-know="${x.id}" aria-pressed="${k}" aria-label="Biliyorum olarak işaretle">${ICON_OK}</button></div>
+    ${x.n?`<div class="note">${esc(x.n)}</div>`:''}
+  </div>`;
+}
+function renderTopic(){
+  save('en-topic', curTopic);
+  renderChips();
+  const tp = TOPICS.find(t=>t.id===curTopic);
+  const phr = ITEMS.filter(x=>x.topic===tp.id && !x.word);
+  const wds = ITEMS.filter(x=>x.topic===tp.id && x.word);
+  let h = `<p class="muted">${esc(tp.blurb)}</p>`;
+  if(tp.dialog){
+    h += `<div class="dialog"><div class="eyebrow">Diyalog · ${esc(tp.dialog.title)}</div>${tp.dialog.lines.map(l=>`
+      <div class="line${l[0]==='Sen'?' me':''}"><div class="who">${esc(l[0])}</div><div><div class="bs">${esc(l[1])}</div><div class="tr">${esc(l[2])}</div></div><button class="ic" data-say="${sayKey(l[1])}" aria-label="Sesli oku">${ICON_SAY}</button></div>`).join('')}</div>`;
+  }
+  h += `<div class="list"><div class="list-title"><h3>İfadeler</h3><span class="eyebrow">${phr.length} ifade</span></div>${phr.map(phraseRow).join('')}</div>`;
+  if(wds.length){
+    const wt = {yemek:'Menüde göreceklerin', alisveris:'Market kelimeleri', araba:'Araç ve yol kelimeleri', gezme:'Gezilecek yerler'}[tp.id] || 'Kelimeler';
+    h += `<div class="list"><div class="list-title"><h3>${wt}</h3><span class="eyebrow">${wds.length} kelime</span></div>${wds.map(phraseRow).join('')}</div>`;
+  }
+  $('#topicBody').innerHTML = h;
+}
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-topic]'); if(!b) return; curTopic = b.dataset.topic; renderTopic(); });
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-say]'); if(s){ e.stopPropagation(); speak(SAY[s.dataset.say]); return; }
+  const k = e.target.closest('[data-know]');
+  if(k){
+    const id = k.dataset.know;
+    known.has(id) ? known.delete(id) : known.add(id);
+    save('en-known', [...known]);
+    const on = known.has(id);
+    k.setAttribute('aria-pressed', on);
+    k.closest('.phr')?.classList.toggle('known', on);
+    renderChips();
+  }
+});
+
+/* ---------- flashcards ---------- */
+const topicOptions = '<option value="all">Tüm konular</option>' + TOPICS.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');
+$('#fcTopic').innerHTML = topicOptions;
+$('#qTopic').innerHTML = topicOptions;
+const fc = { deck:[], flipped:false, total:0, learned:0 };
+function buildDeck(){
+  const tsel = $('#fcTopic').value, only = $('#fcUnknown').checked;
+  const pool = ITEMS.filter(x => (tsel==='all' || x.topic===tsel) && (!only || !known.has(x.id)));
+  fc.deck = shuffle(pool); fc.flipped = false; fc.total = fc.deck.length; fc.learned = 0;
+  renderCard();
+}
+function renderCard(){
+  const area = $('#fcArea');
+  $('#fcProg').style.width = fc.total ? (100*fc.learned/fc.total)+'%' : '0';
+  if(!fc.deck.length){
+    area.innerHTML = `<div class="panel" style="text-align:center;display:grid;gap:10px;justify-items:center">
+      <h3>${fc.total ? 'Bu desteyi bitirdin. Well done!' : 'Bu konuda bilmediğin kart kalmadı.'}</h3>
+      <p class="muted">Başka bir konu seç ya da "Sadece bilmediklerim" kutusunu kaldırıp tüm kartlarla tekrar et.</p>
+      <button class="btn primary" id="fcAgain">Desteyi yeniden karıştır</button></div>`;
+    return;
+  }
+  const x = fc.deck[0];
+  const dir = $('#fcDir').value;
+  const front = dir==='tr' ? x.t : x.b;
+  const answer = dir==='tr'
+    ? `<div class="muted">${esc(x.t)}</div><div class="q">${esc(x.b)}</div><div class="pr">${esc(x.p)}</div>`
+    : `<div class="muted">${esc(x.b)}</div><div class="q">${esc(x.t)}</div><div class="pr">${esc(x.p)}</div>`;
+  area.innerHTML = `
+    <button class="card${fc.flipped?' flipped':''}" id="fcCard" aria-label="Kartı çevir">
+      <div class="face">
+        <span class="hint">${fc.flipped ? 'Cevap' : (dir==='tr'?'İngilizcesi ne?':'Türkçesi ne?')}</span>
+        ${fc.flipped ? answer + (x.n?`<div class="muted" style="font-size:.88rem;max-width:46ch">${esc(x.n)}</div>`:'') : `<div class="q">${esc(front)}</div><span class="hint">Çevirmek için dokun</span>`}
+      </div>
+    </button>
+    <div class="fc-actions" style="margin-top:14px">
+      <button class="btn" data-say="${sayKey(x.b)}">${ICON_SAY_BTN} Dinle</button>
+      <button class="btn" id="fcNo">Tekrar göster</button>
+      <button class="btn primary" id="fcYes">Biliyorum</button>
+    </div>
+    <p class="muted" style="text-align:center;margin-top:10px;font-size:.88rem;font-variant-numeric:tabular-nums">Destede ${fc.deck.length} kart kaldı · ${fc.learned} tanesini bildin</p>`;
+}
+$('#fcArea').addEventListener('click', e => {
+  if(e.target.closest('#fcCard')){ fc.flipped = !fc.flipped; renderCard(); return; }
+  if(e.target.closest('#fcYes')){
+    const x = fc.deck.shift(); if(!known.has(x.id)){ known.add(x.id); save('en-known',[...known]); }
+    fc.learned++; fc.flipped = false; renderCard(); return;
+  }
+  if(e.target.closest('#fcNo')){
+    const x = fc.deck.shift(); const pos = Math.min(fc.deck.length, 3 + Math.floor(Math.random()*3)); fc.deck.splice(pos, 0, x);
+    fc.flipped = false; renderCard(); return;
+  }
+  if(e.target.closest('#fcAgain')){ buildDeck(); }
+});
+['#fcTopic','#fcDir','#fcUnknown'].forEach(s => $(s).addEventListener('change', () => s==='#fcDir' ? renderCard() : buildDeck()));
+
+/* ---------- quiz ---------- */
+const qs = { list:[], i:0, score:0, miss:[] };
+function startQuiz(){
+  const tsel = $('#qTopic').value;
+  const pool = ITEMS.filter(x => tsel==='all' || x.topic===tsel);
+  qs.list = shuffle(pool).slice(0, 10).map(x => {
+    const same = ITEMS.filter(y => y.id!==x.id && y.b!==x.b && y.topic===x.topic);
+    const other = ITEMS.filter(y => y.id!==x.id && y.b!==x.b && y.topic!==x.topic);
+    const distract = shuffle(same).slice(0,3);
+    const fill = shuffle(other);
+    while(distract.length < 3) distract.push(fill.pop());
+    return { x, opts: shuffle([x, ...distract]) };
+  });
+  qs.i = 0; qs.score = 0; qs.miss = [];
+  renderQ();
+}
+function renderQ(){
+  const area = $('#qArea');
+  if(qs.i >= qs.list.length){
+    const pct = Math.round(100*qs.score/qs.list.length);
+    area.innerHTML = `<div class="panel" style="display:grid;gap:12px">
+      <span class="eyebrow">Sonuç</span>
+      <div class="score">${qs.score}/${qs.list.length}</div>
+      <p>${pct>=80?'Harika, yolculuğa hazırsın. Great job!':pct>=60?'İyi gidiyorsun. Yanlışları kartlarla bir tur daha çalış.':'Bu konuyu birkaç gün daha kartlarla çalış, sonra testi tekrarla.'}</p>
+      ${qs.miss.length?`<div><h3 style="margin-bottom:8px">Tekrar edilecekler</h3><ul class="miss">${qs.miss.map(x=>`<li><span class="bs">${esc(x.b)}</span> <span class="pr">${esc(x.p)}</span><br><span class="muted">${esc(x.t)}</span></li>`).join('')}</ul></div>`:''}
+      <div><button class="btn primary" id="qAgain">Yeni test</button></div></div>`;
+    return;
+  }
+  const q = qs.list[qs.i];
+  area.innerHTML = `<div class="panel" style="display:grid;gap:14px">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="eyebrow">Soru ${qs.i+1} / ${qs.list.length}</span><span class="eyebrow">Doğru: ${qs.score}</span></div>
+    <h3 style="font-size:1.4rem">${esc(q.x.t)}</h3>
+    <div class="opts">${q.opts.map((o,j)=>`<button class="opt" data-opt="${j}">${esc(o.b)}</button>`).join('')}</div>
+    <div id="qNext"></div></div>`;
+}
+$('#qStart').addEventListener('click', startQuiz);
+$('#qArea').addEventListener('click', e => {
+  if(e.target.closest('#qAgain')){ startQuiz(); return; }
+  if(e.target.closest('#qGo')){ qs.i++; renderQ(); return; }
+  const b = e.target.closest('[data-opt]'); if(!b || b.disabled) return;
+  const q = qs.list[qs.i]; const pick = q.opts[+b.dataset.opt];
+  const ok = pick.id === q.x.id;
+  if(ok) qs.score++; else qs.miss.push(q.x);
+  document.querySelectorAll('#qArea .opt').forEach((el,j) => { el.disabled = true; if(q.opts[j].id===q.x.id) el.classList.add('right'); });
+  if(!ok) b.classList.add('wrong');
+  $('#qNext').innerHTML = `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <span class="pr">${esc(q.x.p)}</span>
+    <button class="btn" data-say="${sayKey(q.x.b)}">${ICON_SAY_BTN} Dinle</button>
+    <button class="btn primary" id="qGo">${qs.i+1<qs.list.length?'Sonraki':'Sonucu gör'}</button></div>`;
+});
+
+/* ---------- converter ---------- */
+const RATE = 1.95583;
+const fmt = n => (Math.round(n*100)/100).toString();
+$('#km').addEventListener('input', e => { const v = parseFloat(e.target.value); $('#eur').value = isNaN(v)?'':fmt(v/RATE); });
+$('#eur').addEventListener('input', e => { const v = parseFloat(e.target.value); $('#km').value = isNaN(v)?'':fmt(v*RATE); });
+$('#eur').value = fmt(20/RATE);
+
+/* ---------- boot ---------- */
+renderTopic();
+updateCount();
+pickVoice();
+route();
+startQuiz();
+</script>
+</body>
+</html>
