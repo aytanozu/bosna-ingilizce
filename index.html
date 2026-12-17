@@ -841,8 +841,7 @@ function updateCount(){
 }
 (function initDate(){
   const saved = load('en-trip', null);
-  const def = todayMid(); def.setDate(def.getDate()+60);
-  $('#tripDate').value = saved || isoDate(def);
+  $('#tripDate').value = saved || '2026-12-29';
   $('#tripDate').addEventListener('change', e => { save('en-trip', e.target.value); updateCount(); });
 })();
 
