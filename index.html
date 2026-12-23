@@ -636,7 +636,17 @@ const TOPICS = [
   ['entrance · exit','entrıns · eksit','giriş · çıkış'],
   ['train station','treyn steyşın','tren garı']
   ]},
-{ id:'otel', name:'Otel & konaklama', blurb:'Giriş, çıkış ve odada bir şey çalışmadığında.',
+{ id:'otel', name:'Otel & konaklama', blurb:'Giriş, ödeme, çıkış ve odada bir şey çalışmadığında.',
+  dialog:{ title:'Eve varınca ve öderken', lines:[
+    ['Sen','Hello, we have a reservation on Booking.com. My name is ___.','Merhaba, Booking.com\'dan rezervasyonumuz var. Adım ___.'],
+    ['Ev sahibi','Welcome! Here are the keys.','Hoş geldiniz! Buyurun anahtarlar.'],
+    ['Sen','Thank you. I would like to pay now. How much is the total?','Teşekkürler. Şimdi ödemek istiyorum. Toplam ne kadar?'],
+    ['Ev sahibi','It\'s thirty euros.','Otuz euro.'],
+    ['Sen','Can I pay in euros?','Euro ile ödeyebilir miyim?'],
+    ['Ev sahibi','Yes, euros or marks. Cash only, please.','Evet, euro ya da mark. Sadece nakit lütfen.'],
+    ['Sen','Here you are. Can I have a receipt, please?','Buyurun. Makbuz alabilir miyim?'],
+    ['Ev sahibi','Of course. Enjoy your stay!','Tabii. İyi konaklamalar!']
+  ]},
   items:[
   ['I have a reservation under ___.','ay hev ı rezırveyşın andır','___ adına rezervasyonum var'],
   ['Do you have a room available?','du yu hev ı ruum ıveylıbıl','Boş odanız var mı?'],
@@ -649,7 +659,12 @@ const TOPICS = [
   ['What time is check-out?','uat taym iz çekaut','Çıkış saati kaçta?'],
   ['Can I leave my luggage here?','ken ay liiv may lagıc hir','Bavulumu burada bırakabilir miyim?'],
   ['Could you call a taxi for me?','kud yu kol ı teksi for mi','Bana taksi çağırır mısınız?'],
-  ['Is there parking?','iz der paarking','Otopark var mı?']
+  ['Is there parking?','iz der paarking','Otopark var mı?'],
+  ['We have a reservation on Booking.com.','ui hev ı rezırveyşın on buking dat kam','Booking.com\'dan rezervasyonumuz var'],
+  ['I would like to pay now.','ay uud layk tu pey nau','Şimdi ödemek istiyorum'],
+  ['How much is the total?','hau maç iz dı toutıl','Toplam ne kadar?'],
+  ['Booking says this price.','buking sez dis prays','Booking\'de bu fiyat yazıyor','Fazla isterlerse onay mailini göster.'],
+  ['Please send me a message: "Paid, thank you."','pliiz send mi ı mesıc: peyd, tenk yu','Bana "Ödendi, teşekkürler" diye mesaj atar mısınız?','Makbuz yoksa ödediğinin kaydı olur.']
   ]},
 { id:'acil', name:'Acil & sağlık', blurb:'Umarız hiç lazım olmaz. Yine de bunları ezberle.',
   items:[
