@@ -366,10 +366,11 @@ section.view{display:grid;gap:22px}
     <div class="panel">
       <h3>Araba kiralarken</h3>
       <ul class="facts" style="margin-top:12px">
-        <li>Türk ehliyetinin kabul edilip edilmediğini şirkete önceden yaz; garanti olsun diye uluslararası sürücü belgesi al.</li>
+        <li>Türk ehliyetinin kabul edilip edilmediğini şirkete önceden yaz ve cevabı sakla. Çipli yeni ehliyeti tek başına kabul edenler var; o zaman uluslararası sürücü belgesi gerekmez.</li>
         <li>Hırvatistan, Karadağ veya Sırbistan'a geçeceksen yazılı sınır izni ve yeşil kart (green card) iste.</li>
         <li>Teslim alırken aracın etrafını ve lastikleri videoya çek; çizikleri göster: <i>"There's a scratch here."</i></li>
-        <li>Depozito kredi kartından bloke edilir; banka kartı çoğu zaman geçmez.</li>
+        <li>Depozito kredi kartından bloke edilir; banka kartını kabul edip etmediklerini önceden sor. Kart sürücünün adına ve numarası basılı olsun.</li>
+        <li>Hasar olursa fotoğraf çek, hemen şirkete yaz. Yazılı olarak "gerek yok" demezlerse polis tutanağı al: <b>122</b>.</li>
       </ul>
     </div>
     <div class="panel">
@@ -411,6 +412,58 @@ section.view{display:grid;gap:22px}
 <script>
 /* ---------- content ---------- */
 const TOPICS = [
+{ id:'yolculuk', name:'Bu yolculuk', blurb:'Bu gezide gerçekten lazım olacaklar, yolculuk sırasıyla: uçak, taksi, araba, yılbaşı yemeği, kar, ev. Vaktin azsa sadece bunu çalış.',
+  dialog:{ title:'Havalimanında arabayı alırken', lines:[
+    ['Sen','Hello, I have a car reservation. My name is ___.','Merhaba, araba rezervasyonum var. Adım ___.'],
+    ['Görevli','Your licence, passport and card, please.','Ehliyet, pasaport ve kartınız lütfen.'],
+    ['Sen','Here you are. How much is the fuel deposit?','Buyurun. Yakıt depozitosu ne kadar?'],
+    ['Görevli','I will show you. Would you like extra insurance?','Göstereyim. Ek sigorta ister misiniz?'],
+    ['Sen','No, thank you. Does the car have winter tyres?','Hayır, teşekkürler. Arabada kış lastiği var mı?'],
+    ['Görevli','Yes, it does. Please sign here.','Evet, var. Burayı imzalayın lütfen.'],
+    ['Sen','One moment, please. There\'s a scratch here. Please write it down.','Bir dakika lütfen. Burada çizik var. Lütfen yazın.'],
+    ['Görevli','No problem. Bring it back with the same fuel level.','Sorun değil. Aynı yakıt seviyesiyle geri getirin.'],
+    ['Sen','OK. Can I message you on WhatsApp if there\'s a problem?','Tamam. Sorun olursa WhatsApp\'tan yazabilir miyim?']
+  ]},
+  show:[
+  ['Da li radite 31. decembra navečer? Želimo sto za dvije osobe u 18:30.','da li radite trideset prvog detsembra naveçer? jelimo sto za dviye osobe u osamnaest i trideset','31 Aralık akşamı açık mısınız? 18:30\'a iki kişilik masa istiyoruz.'],
+  ['Bez svinjetine, molim.','bez svinyetine, molim','Domuz eti olmasın lütfen.'],
+  ['Molim Vas, uključite taksimetar.','molim vas, uklyuçite taksimetar','Lütfen taksimetreyi açın.'],
+  ['Imate li sanke za odrasle? Koliko košta za cijeli dan?','imate li sanke za odrasle? koliko koşta za tsiyeli dan','Yetişkin kızağı var mı? Bütün gün ne kadar?'],
+  ['Možete li mi to napisati?','mojete li mi to napisati','Bunu bana yazar mısınız?'],
+  ['Auto iz rent-a-cara je oštećen. Nema povrijeđenih. Treba mi policijski zapisnik za osiguranje.','auto iz rentakara ye oşteçen. nema povriyecenih. treba mi politsiyski zapisnik za osiguranye','Kiralık araba hasar gördü. Yaralı yok. Sigorta için polis tutanağı lazım.'],
+  ['Treba nam hitna pomoć!','treba nam hitna pomoç','Bize ambulans lazım!']
+  ],
+  items:[
+  ['One suitcase to check in, please.','uan suutkeys tu çekin pliiz','Bir valiz teslim edeceğim lütfen'],
+  ['We are here on holiday.','ui aar hir on holidey','Tatil için geldik','Pasaport kontrolünde sorarlarsa.'],
+  ['We are staying for nine nights.','ui aar steying for nayn nayts','Dokuz gece kalacağız'],
+  ['I need a taxi from the airport, please.','ay niid ı teksi from di erport pliiz','Havalimanından taksi lazım lütfen','Viber\'dan aynen yazabilirsin.'],
+  ['We are two people with one suitcase.','ui aar tu piipıl uid uan suutkeys','İki kişiyiz, bir valizimiz var'],
+  ['Please take us to this address.','pliiz teyk as tu dis ıdres','Bizi bu adrese götürün lütfen','Adresi telefondan göster.'],
+  ['I\'m looking for my car rental company.','aym luking for may kaar rentıl kampıni','Araba kiralama şirketimi arıyorum'],
+  ['How much is the fuel deposit?','hau maç iz dı fyuuıl dipozit','Yakıt depozitosu ne kadar?'],
+  ['When will I get the deposit back?','uen uil ay get dı dipozit bek','Depozito ne zaman geri gelir?'],
+  ['Are winter tyres included in the price?','aar uintır tayırz inkluudıd in dı prays','Kış lastiği fiyata dahil mi?'],
+  ['No, thank you. I don\'t need extra insurance.','nou tenk yu. ay dont niid ekstrı inşurıns','Hayır, teşekkürler. Ek sigorta istemiyorum'],
+  ['Can I message you on WhatsApp if there\'s a problem?','ken ay mesıc yu on uatsep if derz ı problım','Sorun olursa WhatsApp\'tan yazabilir miyim?'],
+  ['I scratched the car. Nobody is hurt.','ay skreçt dı kaar. noubadi iz hört','Arabayı çizdim. Yaralı yok'],
+  ['Do I need a police report?','du ay niid ı pıliis riport','Polis tutanağı gerekir mi?'],
+  ['Please confirm in writing.','pliiz kınförm in rayting','Lütfen yazılı onaylayın'],
+  ['I\'m here to return the car.','aym hir tu ritörn dı kaar','Arabayı teslim etmeye geldim'],
+  ['Are you open on New Year\'s Eve?','aar yu oupın on nyuu yirz iiv','Yılbaşı gecesi açık mısınız?','31 Aralık akşamı demek.'],
+  ['Do you have a table for two at half past six?','du yu hev ı teybıl for tu et haaf paast siks','Altı buçuğa iki kişilik masanız var mı?'],
+  ['What time do you close?','uat taym du yu klouz','Kaçta kapatıyorsunuz?'],
+  ['Happy New Year!','hepi nyuu yir','Mutlu yıllar!','Boşnakçası: Sretna Nova godina! (sretna nova godina)'],
+  ['Is the cable car open today?','iz dı keybıl kaar oupın tıdey','Teleferik bugün açık mı?','Rüzgârda durabilir.'],
+  ['Do you have a sledge for adults?','du yu hev ı slec for edalts','Yetişkin kızağı var mı?','Amerika\'da "sled" (sled) denir.'],
+  ['How much is it for the whole day?','hau maç iz it for dı houl dey','Bütün gün için ne kadar?'],
+  ['Where is it safe to sledge?','uer iz it seyf tu slec','Nerede güvenle kızak kayılır?'],
+  ['We will arrive at about two o\'clock.','ui uil ırayv et ıbaut tu ıklok','Saat iki gibi geleceğiz'],
+  ['We are at the door.','ui aar et dı dor','Kapıdayız'],
+  ['Where is the key box?','uer iz dı kii boks','Anahtar kutusu nerede?'],
+  ['The code doesn\'t work.','dı koud dazınt uörk','Şifre çalışmıyor'],
+  ['How does the sauna work?','hau daz dı sauna uörk','Sauna nasıl çalışıyor?']
+  ]},
 { id:'temel', name:'Temel & nezaket', blurb:'Her gün, her yerde kullanacağın kelimeler. İlk haftanın hedefi.',
   items:[
   ['Hello! / Hi!','helou / hay','Merhaba'],
@@ -544,7 +597,7 @@ const TOPICS = [
     ['Görevli','Your driving licence and passport, please.','Ehliyetiniz ve pasaportunuz lütfen.'],
     ['Sen','Here you are. Is insurance included?','Buyurun. Sigorta dahil mi?'],
     ['Görevli','Basic insurance, yes. Would you like full coverage?','Temel sigorta evet. Tam kasko ister misiniz?'],
-    ['Sen','Yes, please. Does the car have winter tyres?','Evet, lütfen. Arabada kış lastiği var mı?'],
+    ['Sen','No, thank you. Does the car have winter tyres?','Hayır, teşekkürler. Arabada kış lastiği var mı?'],
     ['Görevli','Yes. Please return it with a full tank.','Var. Lütfen depo dolu teslim edin.'],
     ['Sen','OK, thank you!','Tamam, teşekkürler!']
   ]},
@@ -839,13 +892,14 @@ window.addEventListener('hashchange', route);
 /* ---------- countdown ---------- */
 function isoDate(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function todayMid(){ const d=new Date(); d.setHours(0,0,0,0); return d; }
-let currentWeek = 1;
+let currentWeek = 1, daysToTrip = -1;
 function updateCount(){
   const v = $('#tripDate').value; if(!v) return;
   const [y,m,d] = v.split('-').map(Number);
   const trip = new Date(y, m-1, d);
   const today = todayMid();
   const left = Math.round((trip - today)/864e5);
+  daysToTrip = left;
   const start = new Date(trip); start.setDate(start.getDate()-56);
   const since = Math.round((today - start)/864e5);
   currentWeek = since < 0 ? 0 : Math.min(8, Math.floor(since/7)+1);
@@ -861,9 +915,26 @@ function updateCount(){
 })();
 
 /* ---------- plan ---------- */
+/* Yola iki haftadan az kaldiysa 8 haftalik plan yerine gecen kisa liste */
+function shortPlan(){
+  if(daysToTrip < 0 || daysToTrip > 14) return '';
+  const steps = [
+    '"Bu yolculuk" konusundaki diyaloğu üç kez sesli oku',
+    'Aynı konunun kartlarını bitir; bilmediklerini tekrar göster',
+    'Boşnakça "Ekranı göster" cümlelerinin ekran görüntüsünü al',
+    'Acil & sağlık konusunu bir kez oku',
+    'Sayfayı telefonda bir kez aç, sonra uçak modunda da açıldığını dene'
+  ];
+  return `<article class="week now">
+      <div class="week-head"><div><div class="wk">SÜRE AZ</div><h3>Yola çıkmadan: kısa plan</h3></div><span class="pill">Önce bu</span></div>
+      <p class="muted">8 haftalık planı yetiştirmeye çalışma. Bu beş iş yeter.</p>
+      <ul class="tasks">${steps.map((t,j)=>{ const id='son-'+j; return `<li><label><input type="checkbox" data-task="${id}"${planDone.has(id)?' checked':''}><span>${esc(t)}</span></label></li>`; }).join('')}</ul>
+      <div class="week-foot"><button class="btn ghost" data-go-topic="yolculuk">Bu yolculuk ifadeleri</button><button class="btn ghost" data-go-cards="yolculuk">Kartlar</button><button class="btn ghost" data-go-topic="acil">Acil</button></div>
+    </article>`;
+}
 function renderWeeks(){
   const topicName = id => TOPICS.find(t=>t.id===id).name;
-  $('#weeks').innerHTML = WEEKS.map((w,i) => {
+  $('#weeks').innerHTML = shortPlan() + WEEKS.map((w,i) => {
     const n = i+1;
     const doneCount = w.tasks.filter((_,j)=>planDone.has('w'+n+'-'+j)).length;
     const all = doneCount === w.tasks.length;
@@ -902,7 +973,7 @@ $('#localWords').innerHTML = LOCAL.map(x => miniRow(x,'bs')).join('');
 $('#signWords').innerHTML = SIGNS.map(x => miniRow(x,'bs')).join('');
 
 /* ---------- phrases ---------- */
-let curTopic = load('en-topic', 'temel');
+let curTopic = load('en-topic', 'yolculuk');
 if(!TOPICS.some(t=>t.id===curTopic)) curTopic = 'temel';
 function topicStats(id){ const its = ITEMS.filter(x=>x.topic===id); return [its.filter(x=>known.has(x.id)).length, its.length]; }
 function renderChips(){
@@ -927,6 +998,9 @@ function renderTopic(){
   if(tp.dialog){
     h += `<div class="dialog"><div class="eyebrow">Diyalog · ${esc(tp.dialog.title)}</div>${tp.dialog.lines.map(l=>`
       <div class="line${l[0]==='Sen'?' me':''}"><div class="who">${esc(l[0])}</div><div><div class="bs">${esc(l[1])}</div><div class="tr">${esc(l[2])}</div></div><button class="ic" data-say="${sayKey(l[1])}" aria-label="Sesli oku">${ICON_SAY}</button></div>`).join('')}</div>`;
+  }
+  if(tp.show){
+    h += `<div class="list"><div class="list-title"><h3>Ekranı göster (Boşnakça)</h3><span class="eyebrow">${tp.show.length} cümle</span></div>${tp.show.map(x=>miniRow(x,'bs')).join('')}</div>`;
   }
   h += `<div class="list"><div class="list-title"><h3>İfadeler</h3><span class="eyebrow">${phr.length} ifade</span></div>${phr.map(phraseRow).join('')}</div>`;
   if(wds.length){
@@ -1069,6 +1143,7 @@ updateCount();
 pickVoice();
 route();
 startQuiz();
+if('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body>
 </html>
